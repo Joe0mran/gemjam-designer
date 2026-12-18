@@ -15,6 +15,7 @@ js/
   drawing.js        SVG drawing kit and part icons
   data.js           catalogue data (types, stones, cuts, settings...)
   pieces.js         per-piece pages: counts, side-stone placements and settings for each piece type
+  rules.js          build rules: what can really be made (hides impossible options)
   state.js          design state, saving and page URLs
   ui-helpers.js     card/chip builders and size lists
   steps.js          the design steps (each names its page)
@@ -25,6 +26,8 @@ js/
   sheet.js          product sheet UI and image export (confirm and send pages only)
   main.js           startup: works out which page it is on
 ```
+
+`tools/audit.js` tests the build rules: run `node tools/audit.js` to check that nothing the pages offer is impossible to build.
 
 Every page shares the same CSS and scripts. The design is kept in `localStorage`, so it carries from page to page. A page can only be opened once the steps before it are done; otherwise it sends the visitor back to the furthest step reached.
 

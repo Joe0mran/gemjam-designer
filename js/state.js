@@ -20,6 +20,24 @@ try {
   const sv = JSON.parse(localStorage.getItem('gj-design') || 'null');
   if (sv && sv.v === 1) S = Object.assign(S, sv.s);
 } catch (e) {}
+/* The design also travels in the page address (#d=...) when moving between pages.
+   Some browsers (Firefox, Safari) do not share localStorage between pages opened
+   straight from a folder (file://), which sent every button back to the start. */
+try {
+  const m = /[#&]d=([^&]+)/.exec(location.hash || '');
+  if (m) {
+    const sv = JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1])))));
+    if (sv && sv.v === 1) S = Object.assign(S, sv.s);
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+} catch (e) {}
+const pack = () => encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify({ v: 1, s: S })))));
+/* go to another page, taking the design with us */
+const nav = (url, replace) => {
+  save();
+  const u = url + '#d=' + pack();
+  replace ? location.replace(u) : (location.href = u);
+};
 const save = () => {
   try {
     localStorage.setItem('gj-design', JSON.stringify({ v: 1, s: S }));

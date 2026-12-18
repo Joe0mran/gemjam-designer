@@ -54,6 +54,7 @@ const STEPS = [
   {
     n: 'Main stone',
     page: 'main-stone',
+    skip: () => noStone(S), // pure metal styles carry no stones
     r: () => {
       const st = S.main.stone,
         dia = ['diamond', 'lab', 'moissanite'].includes(st);
@@ -100,6 +101,7 @@ const STEPS = [
   {
     n: 'Side stones',
     page: 'side-stones',
+    skip: () => !hasSide(),
     r: () => {
       const sh = S.side.shape;
       return `<h2>Side stones</h2><p class="lead">${PG().sideLead}</p>
@@ -111,7 +113,7 @@ const STEPS = [
     .map(([v, l]) => card('side.place', v, l, '', placeIcon(v)))
     .join('')}</div>
   ${sec('Side stone material')}<div class="chips">${SMAT.map(([v, l]) => chip('side.mat', v, l)).join('')}</div>
-  <label class="f" style="max-width:260px;margin-top:14px">Number of side stones<span>Leave empty and GemJam will suggest</span><input data-s="count" type="number" min="1" max="300" inputmode="numeric" value="${esc(S.side.count || '')}"></label>
+  <label class="f" style="max-width:260px;margin-top:14px">Number of side stones<span>Leave empty and GemJam will suggest${sideCap(S) ? ` · up to ${sideCap(S)} fit` : ''}</span><input data-s="count" type="number" min="1" max="${sideCap(S) || 300}" inputmode="numeric" value="${esc(S.side.count || '')}"></label>
   ${tip('Small round melee of 1.0 to 1.5 mm gives a continuous sparkle; baguettes give a clean, architectural line.')}`
       : ''
   }`;
@@ -122,12 +124,16 @@ const STEPS = [
       if (s.shape === 'none') return true;
       if (!s.size) return 'Choose a side stone size.';
       if (!s.place) return 'Choose where the side stones go.';
+      const cap = sideCap(S);
+      if (cap && +s.count > cap) return `Only ${cap} side stones fit there. Please enter ${cap} or fewer.`;
       return true;
     },
   },
   {
     n: 'Setting',
     page: 'setting',
+    // nothing to set when there is no main stone and no side stones
+    skip: () => (S.main.stone === 'none' || noStone(S)) && !sideOn(S),
     r: () => {
       const none = S.main.stone === 'none';
       const side = S.side.shape && S.side.shape !== 'none';
@@ -164,13 +170,14 @@ const STEPS = [
       return `<h2>Build the parts</h2><p class="lead">Choose each component of your ${esc(lab('type', S.type).toLowerCase())}.</p>
   ${k ? sizeBlock(k) : ''}
   ${g.map((gr) => `${sec(gr.t, gr.s || '')}<div class="${gr.chips ? 'chips' : 'grid sm'}">${gr.o.map(([v, l, d]) => (gr.chips ? chip('parts.' + gr.k, v, l, d) : card('parts.' + gr.k, v, l, d, gr.i(v, m), gr.wide ? 'wide' : ''))).join('')}</div>`).join('')}
-  ${sec('Engraving', 'optional')}
-  <label class="f" style="max-width:420px">Text to engrave<span>Up to 20 characters: names, dates, initials</span><input data-x="engrave" maxlength="20" value="${esc(S.engrave || '')}"></label>`;
+  ${engraveBlock()}`;
     },
     ok: () => {
       for (const gr of partGroups()) if (!S.parts[gr.k]) return 'Choose: ' + gr.t.toLowerCase() + '.';
       const k = needsSize();
       if (k && !sizeVal(k)) return 'Choose your size, or “Not sure”.';
+      const ep = engraveProblem(S);
+      if (ep) return ep.charAt(0).toUpperCase() + ep.slice(1) + '.';
       return true;
     },
   },
@@ -589,4 +596,30 @@ function sizeBlock(k) {
     ankle: ['ankle', 'Anklet size (ankle)', ANKLES, 'Measure around your ankle bone'],
   }[k];
   return `${sec('Your size', 'Choose “Not sure” and we will help you measure')}<label class="f" style="max-width:420px">${map[1]}<span>${map[3]}</span><select data-c="${map[0]}">${opts(map[2], S.client[map[0]])}</select></label>${k === 'ring' ? tip('No ring sizer at home? Wrap a strip of paper round your finger, mark where it meets, and measure the length in mm. Divide by 3.14 to get the inner diameter and match it to the list.') : ''}`;
+}
+
+/* ---------- which steps apply to this piece ---------- */
+const skipped = (i) => !!(STEPS[i].skip && STEPS[i].skip());
+const visibleSteps = () => STEPS.map((_, i) => i).filter((i) => !skipped(i));
+const nextStep = (i) => {
+  do i++;
+  while (i < STEPS.length - 1 && skipped(i));
+  return Math.min(i, STEPS.length - 1);
+};
+const prevStep = (i) => {
+  do i--;
+  while (i > 0 && skipped(i));
+  return Math.max(i, 0);
+};
+
+/* the text box on the Parts step: engraving, or the name / letter / word of the piece */
+function engraveBlock() {
+  const e = engraveRule(S);
+  if (!e.ok) return '';
+  const own = e.required;
+  const title = own ? 'Your text' : 'Engraving';
+  const label = own ? 'Letter, name or word to make' : 'Text to engrave';
+  const hint = `Up to ${e.max} characters ${e.where}${own ? '. Needed for this style' : '. Names, dates, initials'}`;
+  return `${sec(title, own ? 'needed' : 'optional')}
+  <label class="f" style="max-width:420px">${label}<span>${esc(hint)}</span><input data-x="engrave" maxlength="${e.max}" value="${esc(S.engrave || '')}"></label>`;
 }

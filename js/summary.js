@@ -57,7 +57,11 @@ function rows() {
           : v + ' cm ' + (k === 'wrist' ? 'wrist' : k === 'neck' ? 'neck' : 'ankle'),
     ]);
   }
-  if (S.engrave) r.push(['Engraving', S.engrave]);
+  if (S.engrave)
+    r.push([
+      engraveRule(S).required ? 'Text' : 'Engraving',
+      S.engrave + (engraveRule(S).where ? ' (' + engraveRule(S).where + ')' : ''),
+    ]);
   if (S.metal) r.push(['Metal', lab('metal', S.metal) + ' on sterling silver 925']);
   return r;
 }

@@ -1,9 +1,11 @@
 /* ---------- UI helpers ---------- */
 function card(g, v, l, sub, art, cls = '') {
+  if (!isAllowed(g, v)) return ''; // cannot be built with the choices so far
   const on = String(get(g)) === String(v);
   return `<button type="button" class="opt ${cls}" data-g="${g}" data-v="${esc(v)}" aria-pressed="${on}">${art}<b>${esc(l)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</button>`;
 }
 function chip(g, v, l, sub) {
+  if (!isAllowed(g, v)) return '';
   return `<button type="button" class="chip" data-g="${g}" data-v="${esc(v)}" aria-pressed="${String(get(g)) === String(v)}">${esc(l)}${sub ? `<small>${esc(sub)}</small>` : ''}</button>`;
 }
 const sec = (t, s) => `<div class="sec"><h3>${t}</h3>${s ? `<span>${s}</span>` : ''}</div>`;

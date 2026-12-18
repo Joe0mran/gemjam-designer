@@ -55,6 +55,7 @@ const PIECES = {
     sideLead: 'Stones can run across the top or all the way round the band.',
   },
   bracelet: {
+    side: false, // a line of stones or chain: no separate accent stones
     noun: 'bracelet',
     counts: ['1'],
     place: ['along', 'suggest'],
@@ -71,6 +72,7 @@ const PIECES = {
     sideLead: 'Stones can run across the front of the bangle.',
   },
   tennis: {
+    side: false, // a line of stones or chain: no separate accent stones
     noun: 'tennis bracelet',
     counts: ['1'],
     place: ['along', 'suggest'],
@@ -88,6 +90,7 @@ const PIECES = {
     sideLead: 'Smaller stones can frame the drop or sit on the bail.',
   },
   necklace: {
+    side: false, // a line of stones or chain: no separate accent stones
     noun: 'necklace',
     counts: ['1'],
     place: ['along', 'bail', 'suggest'],
@@ -96,6 +99,7 @@ const PIECES = {
     sideLead: 'Smaller stones spaced along the chain or on the centre drop.',
   },
   choker: {
+    side: false, // a line of stones or chain: no separate accent stones
     noun: 'choker',
     counts: ['1'],
     place: ['along', 'suggest'],
@@ -113,6 +117,7 @@ const PIECES = {
     sideLead: 'Smaller stones can frame each earring.',
   },
   anklet: {
+    side: false, // a line of stones or chain: no separate accent stones
     noun: 'anklet',
     counts: ['1'],
     place: ['along', 'suggest'],
@@ -147,18 +152,13 @@ const PIECES = {
     sideLead: 'Smaller accent stones for every piece in the set.',
   },
 };
-const PG = () => PIECES[S.type] || PIECES.ring;
+const PG = (d = S) => PIECES[d.type] || PIECES.ring;
 const pgCounts = () =>
-  COUNTS.filter((c) => PG().counts.includes(c[0])).map((c) => (PG().countDesc ? c : [c[0], c[1], '']));
+  COUNTS.filter((c) => PG().counts.includes(c[0]) && isAllowed('main.count', c[0])).map((c) =>
+    PG().countDesc ? c : [c[0], c[1], ''],
+  );
 const pgPlaces = () => PLACE.filter((p) => PG().place.includes(p[0]));
 const pgSets = (side) => SETS.filter((x) => PG().sets.includes(x[0]) && (!side || SIDESET.includes(x[0])));
 
-/* drop any choice that does not exist on the page of the current piece */
-function fitToType() {
-  const g = PIECES[S.type];
-  if (!g) return;
-  if (S.main.count && !g.counts.includes(String(S.main.count))) delete S.main.count;
-  if (S.side.place && !g.place.includes(S.side.place)) delete S.side.place;
-  if (S.setting.main && !g.sets.includes(S.setting.main)) delete S.setting.main;
-  if (S.setting.side && !g.sets.includes(S.setting.side)) delete S.setting.side;
-}
+/* drop any choice that cannot be built (see rules.js) */
+const fitToType = () => sanitize(S);
