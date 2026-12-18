@@ -1,0 +1,150 @@
+header {
+  background: var(--jade);
+  color: #fff;
+  position: relative;
+}
+header::after {
+  content: '';
+  display: block;
+  height: 6px;
+  background: var(--stripe);
+}
+.hd {
+  max-width: 1240px;
+  margin: auto;
+  padding: 14px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.brand small {
+  font:
+    500 13px Manrope,
+    sans-serif;
+  opacity: 0.8;
+  display: block;
+  letter-spacing: 0;
+}
+.hl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.hl a {
+  color: #fff;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 99px;
+  padding: 8px 14px;
+  font-size: 14px;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+}
+.hl a:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+.brand .logo {
+  width: 54px;
+  height: 54px;
+  flex: none;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #fff;
+}
+@media (max-width: 600px) {
+  .brand {
+    font-size: 24px;
+  }
+  .brand .logo {
+    width: 44px;
+    height: 44px;
+  }
+  .hd {
+    padding: 10px 14px;
+  }
+  .hl a {
+    padding: 6px 11px;
+    font-size: 13px;
+    min-height: 36px;
+  }
+}
+.steps {
+  background: var(--soft);
+  border-bottom: 1px solid var(--line);
+}
+.steps ol {
+  max-width: 1240px;
+  margin: auto;
+  padding: 10px 20px;
+  list-style: none;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.steps li {
+  flex: none;
+}
+.steps .lk {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  border: 0;
+  background: none;
+  padding: 8px 12px;
+  border-radius: 99px;
+  font-size: 14px;
+  color: var(--mute);
+  cursor: pointer;
+  white-space: nowrap;
+  min-height: 40px;
+}
+.steps .lk.done {
+  color: var(--ink);
+}
+.steps .lk.done::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 7px;
+  border-radius: 2px;
+  transform: rotate(45deg);
+  background: var(--g);
+}
+.steps .lk[aria-current='step'] {
+  background: var(--g);
+  color: var(--gi, #fff);
+  font-weight: 700;
+}
+.steps .lk[aria-current='step']::before {
+  display: none;
+}
+.prog {
+  height: 4px;
+  background: var(--line);
+}
+.prog i {
+  display: block;
+  height: 100%;
+  background: var(--stripe);
+  background-size: var(--bw, 100vw) 100%;
+  transition: width 0.3s;
+}
+.steps .lk.off {
+  opacity: 0.45;
+  cursor: default;
+}

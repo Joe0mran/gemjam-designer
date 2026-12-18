@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#8e2133" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="GemJam" />
+    <title>Your details · GemJam AI Designer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&family=Kaushan+Script&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/header.css" />
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="stylesheet" href="../css/preview.css" />
+  </head>
+  <body data-page="details" data-root="../">
+    <header>
+      <div class="hd">
+        <a class="brand" href="../index.html">
+          <span class="logo" id="brandLogo" role="img" aria-label="GemJam logo"></span>
+          <span>
+            GemJam
+            <small>AI Designer · Sterling silver 925</small>
+          </span>
+        </a>
+        <nav class="hl" id="hlinks"></nav>
+      </div>
+    </header>
+    <nav class="steps" aria-label="Design steps">
+      <ol id="stepper"></ol>
+      <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+    </nav>
+
+    <div class="wrap">
+      <main id="main" tabindex="-1"></main>
+
+      <aside aria-label="Live preview">
+        <svg class="pv" id="pv" viewBox="0 0 120 120" role="img" aria-label="Preview of your piece"></svg>
+        <div>
+          <h3>Your piece</h3>
+          <dl id="sum"></dl>
+        </div>
+      </aside>
+    </div>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/drawing.js"></script>
+    <script src="../js/data.js"></script>
+    <script src="../js/pieces.js"></script>
+    <script src="../js/state.js"></script>
+    <script src="../js/ui-helpers.js"></script>
+    <script src="../js/steps.js"></script>
+    <script src="../js/summary.js"></script>
+    <script src="../js/render.js"></script>
+    <script src="../js/sending.js"></script>
+    <script src="../js/main.js"></script>
+  </body>
+</html>
